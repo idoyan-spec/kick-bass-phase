@@ -1,0 +1,30 @@
+name: test-install
+on:
+  workflow_dispatch:
+  push:
+    paths: ["install.sh", ".github/workflows/test-install.yml"]
+
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - name: Run the public one-line installer
+        run: curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
+
+      - name: Check what was installed
+        run: |
+          set -e
+          v="$HOME/Library/Audio/Plug-Ins/VST3/Kick Bass Phase.vst3"
+          a="$HOME/Library/Audio/Plug-Ins/Components/Kick Bass Phase.component"
+          test -f "$v/Contents/MacOS/Kick Bass Phase"
+          test -f "$a/Contents/MacOS/Kick Bass Phase"
+          lipo -archs "$v/Contents/MacOS/Kick Bass Phase"
+          codesign --verify --deep --verbose "$v"
+          codesign --verify --deep --verbose "$a"
+          strings "$v/Contents/MacOS/Kick Bass Phase" | grep -F "v8 phase"
+
+      - name: Validate the AU (auval)
+        run: |
+          sleep 3
+          auval -v aufx Kbph Kbla | tail -15
+          auval -v aufx Kbph Kbla | grep -q "AU VALIDATION SUCCEEDED"
