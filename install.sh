@@ -2,9 +2,9 @@
 # Installs Kick Bass Phase (VST3 + AU) for the current macOS user. No admin rights needed.
 set -euo pipefail
 
-VERSION="v8"
+VERSION="v10"
 URL="https://github.com/idoyan-spec/kick-bass-phase/releases/download/${VERSION}/KickBassPhase-mac.zip"
-SHA256="bb569cd670bcc638cff5e844ce99027370672a8071bbcb88a8f32b1f05b35f6b"
+SHA256="63831d1c9712d5aba94a9ed1620c351e4f365763f34c96f18cb4641ce1ddd45c"
 NAME="Kick Bass Phase"
 
 if [ "$(uname)" != "Darwin" ]; then

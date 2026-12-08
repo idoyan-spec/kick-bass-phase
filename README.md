@@ -14,6 +14,6 @@ curl -fsSL https://raw.githubusercontent.com/idoyan-spec/kick-bass-phase/main/in
 It installs for the current user only (`~/Library/Audio/Plug-Ins`), no password needed.
 Then restart Ableton Live. The plug-in goes on the bass track; route the kick into its sidechain input.
 
-Current build: `2026-12-05 22:59 v8 phase`
+Current build: `2026-12-08 11:47 v10 vortex-ui`
 
 Built with [JUCE](https://juce.com).
