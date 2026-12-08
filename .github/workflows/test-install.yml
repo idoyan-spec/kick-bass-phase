@@ -8,6 +8,8 @@ jobs:
   install:
     runs-on: macos-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Run the public one-line installer
         run: curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
 
@@ -21,7 +23,8 @@ jobs:
           lipo -archs "$v/Contents/MacOS/Kick Bass Phase"
           codesign --verify --deep --verbose "$v"
           codesign --verify --deep --verbose "$a"
-          strings "$v/Contents/MacOS/Kick Bass Phase" | grep -F "v8 phase"
+          want="$(grep -m1 "^VERSION=" install.sh | cut -d\" -f2)"
+          strings "$v/Contents/MacOS/Kick Bass Phase" | grep -E "[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} ${want} "
 
       - name: Validate the AU (auval)
         run: |
